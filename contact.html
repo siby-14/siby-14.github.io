@@ -6,36 +6,36 @@
   <meta name="description" content="Contact – Abdoulaye Sibiri Sylla, étudiant BTS SIO SLAM à Étampes." />
   <title>Contact — Abdoulaye Sibiri Sylla</title>
   <link rel="stylesheet" href="style.css" />
-  <link rel="icon" type="image/png" href="gsh_photo.png">
+  <link rel="icon" type="image/png" href="gsh_photo.png" />
 </head>
 <body>
 
   <header class="header">
     <div class="logo">
       <a href="index.html">
-        <span class="snake-icon">🐍</span> Abdoulaye Sibiri Sylla
+        <span class="snake-icon" aria-hidden="true">🐍</span> Abdoulaye Sibiri Sylla
       </a>
     </div>
-    <input type="checkbox" id="menu-toggle" class="menu-toggle-input">
-    <label for="menu-toggle" class="menu-burger" aria-label="Ouvrir le menu">
+    <input type="checkbox" id="menu-toggle" class="menu-toggle-input" aria-label="Ouvrir ou fermer le menu" />
+    <label for="menu-toggle" class="menu-burger">
       <span></span><span></span><span></span>
     </label>
-    <nav class="nav">
+    <nav class="nav" aria-label="Navigation principale">
       <a href="index.html">Accueil</a>
-      <a href="Bts_sio.html">BTS SIO</a>
-      <a href="contact.html" class="active">Contact</a>
+      <a href="bts_sio.html">BTS SIO</a>
+      <a href="contact.html" class="active" aria-current="page">Contact</a>
     </nav>
   </header>
 
   <main>
-
     <section class="section fade-in">
       <div class="section-label">Me contacter</div>
       <h2>Contact</h2>
-      <p style="margin-bottom:1.5rem; max-width:540px;">
+      <p class="contact-intro">
         N'hésitez pas à me contacter pour toute opportunité de stage,
         d'alternance ou de collaboration.
       </p>
+
       <ul class="contact-list">
         <li class="fade-in">
           <strong>Email</strong>
@@ -56,17 +56,14 @@
         </li>
         <li class="fade-in">
           <strong>CV</strong>
-          <a href="Cv Abdoulaye Sibiri Sylla.png"
-             target="_blank"
-             rel="noopener noreferrer"
-             class="btn btn-primary"
-             style="padding:0.4rem 1rem; font-size:0.82rem;">
+          <a href="cv-abdoulaye-sibiri-sylla.pdf"
+             download
+             class="btn btn-primary btn-small">
             📄 Télécharger mon CV
           </a>
         </li>
       </ul>
     </section>
-
   </main>
 
   <footer class="footer">
@@ -74,19 +71,28 @@
   </footer>
 
   <script>
-    const observateur = new IntersectionObserver(
-      (entrees) => {
-        entrees.forEach((entree) => {
-          if (entree.isIntersecting) {
-            entree.target.classList.add('visible');
-            observateur.unobserve(entree.target);
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
-    );
-    document.querySelectorAll('.fade-in').forEach((el) => observateur.observe(el));
+    const elements = document.querySelectorAll('.fade-in');
+
+    if ('IntersectionObserver' in window) {
+      const observateur = new IntersectionObserver(
+        (entrees) => {
+          entrees.forEach((entree) => {
+            if (entree.isIntersecting) {
+              entree.target.classList.add('visible');
+              observateur.unobserve(entree.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+      );
+      elements.forEach((el) => observateur.observe(el));
+    } else {
+      // Navigateur ancien : on affiche tout directement
+      elements.forEach((el) => el.classList.add('visible'));
+    }
   </script>
 
+</body>
+</html>
 </body>
 </html>
